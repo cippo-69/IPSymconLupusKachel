@@ -20,6 +20,13 @@ function handleMessage(data) {
 }
 function send(ident, value) { if (typeof requestAction === 'function') requestAction(ident, value); }
 function esc(t) { return String(t === null || t === undefined ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+// Überschrift statt Symcon-Kacheltitel (Titel und Vergrößern in den visuellen Einstellungen ausgeblendet).
+// Leere Eigenschaft „Überschrift“ = alter Abstand für den Symcon-Titel. In der kleinen Ansicht kleiner.
+function kt(s, el) {
+  var t = s && s.title ? String(s.title) : '', c = document.body.classList.contains('compact');
+  el.style.setProperty('--w5t-top', t ? (c ? '8px' : '16px') : '');
+  return t ? '<div class="kt" style="font-size:' + (c ? 14 : 18) + 'px;font-weight:400;line-height:1.2;flex:none">' + esc(t) + '</div>' : '';
+}
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function at(ts) {
   if (!ts) return '';
@@ -63,8 +70,8 @@ function render() {
   if (!s) return;
   theme();
   document.body.classList.toggle('compact', window.innerHeight < 300);
-  if (s.error) { el.innerHTML = '<div class="hint">' + esc(s.error) + '</div>'; return; }
-  if (!s.ts && !s.err) { el.innerHTML = '<div class="hint">Warte auf die erste Abfrage der Zentrale …</div>'; return; }
+  if (s.error) { el.innerHTML = kt(s, el) + '<div class="hint">' + esc(s.error) + '</div>'; return; }
+  if (!s.ts && !s.err) { el.innerHTML = kt(s, el) + '<div class="hint">Warte auf die erste Abfrage der Zentrale …</div>'; return; }
 
   var dev = s.devices || [], modes = s.modes || [], issues = s.issues || [], h = '';
   var g = { contact: [], motion: [], other: [], thermo: [] };
@@ -152,7 +159,7 @@ function render() {
     + '<div class="acts"><button class="btn acc" data-act="Refresh">Aktualisieren</button>' + (s.web ? '<a class="btn acc" href="' + esc(s.web) + '" target="_blank" rel="noopener">Zentrale</a>' : '') + '</div></div>'
     + '</div>';
 
-  el.innerHTML = h;
+  el.innerHTML = kt(s, el) + h;
   bind();
 }
 

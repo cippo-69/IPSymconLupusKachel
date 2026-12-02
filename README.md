@@ -19,6 +19,7 @@ Kachel (HTML-SDK) für IP-Symcon 8 zu einer Lupus-Alarmzentrale (XT1 Plus, XT2 P
 1. Modul über die Modulverwaltung hinzufügen: `https://github.com/cippo-69/IPSymconLupusKachel`
 2. Instanz „Lupus Kachel“ anlegen.
 3. Adresse der Zentrale, Benutzer und Passwort eintragen, Abfrageintervall wählen (Standard 30 s).
+4. Ab 0.3: „Überschrift in der Kachel“ (Standard „Alarmanlage“, leer = keine) – gedacht für Kacheln, bei denen Titel und Vergrößern in den visuellen Einstellungen von Symcon ausgeblendet sind.
 
 Empfehlung: In der Zentrale das Konto „user“ aktivieren (System → Zugangsdaten), umbenennen und nur dafür verwenden.
 Dieses Konto darf ohne die Option „Moduswechsel durch User“ nicht scharf/unscharf schalten.

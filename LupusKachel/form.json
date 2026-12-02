@@ -1,6 +1,7 @@
 {
     "elements": [
         { "type": "Label", "caption": "Die Kachel liest Modus, Alarm, Zustand der Zentrale und alle Geräte einer Lupus XT1 Plus / XT2 Plus / XT3 (nur lesend)." },
+        { "type": "ValidationTextBox", "name": "TileTitle", "caption": "Überschrift in der Kachel (leer = keine)", "width": "400px" },
         { "type": "ValidationTextBox", "name": "Host", "caption": "Adresse der Zentrale (IP oder Hostname)", "width": "400px" },
         { "type": "RowLayout", "items": [
             { "type": "ValidationTextBox", "name": "Username", "caption": "Benutzer", "width": "200px" },
